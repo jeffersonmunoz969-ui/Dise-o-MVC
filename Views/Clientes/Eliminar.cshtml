@@ -1,0 +1,43 @@
+@model PRACTICA_MVC.Models.Cliente
+@{
+    ViewBag.Title = "Eliminar Cliente";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-title text-danger">Eliminar Cliente</div>
+<div class="page-subtitle">Confirme la eliminación</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-body p-4">
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>¿Está seguro?</strong> Esta acción no se puede deshacer.
+                </div>
+
+                <table class="table table-sm">
+                    <tr><th width="130">ID</th><td>@Model.IdCliente</td></tr>
+                    <tr><th>Nombre</th><td><strong>@Model.NombreCompleto</strong></td></tr>
+                    <tr><th>Documento</th><td>@Model.Documento</td></tr>
+                    <tr><th>Email</th><td>@Model.Email</td></tr>
+                    <tr><th>Ciudad</th><td>@Model.Ciudad</td></tr>
+                </table>
+
+                @using (Html.BeginForm("Eliminar", "Clientes", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.IdCliente)
+                    <div class="d-flex gap-2 mt-3">
+                        <button type="submit" class="btn btn-danger px-4">
+                            <i class="fas fa-trash me-2"></i>Sí, Eliminar
+                        </button>
+                        <a href="@Url.Action("Index","Clientes")" class="btn btn-secondary px-4">
+                            <i class="fas fa-times me-2"></i>Cancelar
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

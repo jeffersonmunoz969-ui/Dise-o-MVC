@@ -1,0 +1,62 @@
+@model PRACTICA_MVC.Models.Empleado
+@{
+    ViewBag.Title = "Detalle Empleado";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-title">Detalle Empleado</div>
+<div class="page-subtitle">Información completa del empleado #@Model.IdEmpleado</div>
+
+<div class="row">
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header-custom">
+                <h5><i class="fas fa-user mr-2"></i>@Model.NombreCompleto</h5>
+                @if (Model.Estado)
+                {
+                    <span class="badge-estado-activo">Activo</span>
+                }
+                else
+                {
+                    <span class="badge-estado-inactivo">Inactivo</span>
+                }
+            </div>
+            <div class="card-body p-4">
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        <small class="text-muted d-block">ID</small>
+                        <strong>@Model.IdEmpleado</strong>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <small class="text-muted d-block">Cargo</small>
+                        <strong>@Model.Cargo</strong>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <small class="text-muted d-block">Salario</small>
+                        <strong>$@Model.Salario.ToString("N0")</strong>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <small class="text-muted d-block">Fecha de Ingreso</small>
+                        <strong>@Model.FechaIngreso.ToString("dd/MM/yyyy")</strong>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <small class="text-muted d-block">Correo</small>
+                        <strong>@Model.Email</strong>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <small class="text-muted d-block">Teléfono</small>
+                        <strong>@(string.IsNullOrEmpty(Model.Telefono) ? "No registrado" : Model.Telefono)</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-white d-flex">
+                <a href="@Url.Action("Editar","Empleado", new { id = Model.IdEmpleado })" class="btn btn-primary btn-sm mr-2">
+                    <i class="fas fa-pencil-alt mr-1"></i>Editar
+                </a>
+                <a href="@Url.Action("Index","Empleado")" class="btn btn-secondary btn-sm">
+                    <i class="fas fa-arrow-left mr-1"></i>Volver
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

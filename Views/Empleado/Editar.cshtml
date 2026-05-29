@@ -1,0 +1,86 @@
+@model PRACTICA_MVC.Models.Empleado
+@{
+    ViewBag.Title = "Editar Empleado";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-title">Editar Empleado</div>
+<div class="page-subtitle">Modifique los datos del empleado #@Model.IdEmpleado</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header-custom">
+                <h5><i class="fas fa-pencil-alt mr-2"></i>Actualizar Datos</h5>
+            </div>
+            <div class="card-body p-4">
+                @using (Html.BeginForm("Editar", "Empleado", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.IdEmpleado)
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            @Html.LabelFor(m => m.Nombre)
+                            @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger small" })
+                        </div>
+                        <div class="col-md-6 form-group">
+                            @Html.LabelFor(m => m.Apellido)
+                            @Html.TextBoxFor(m => m.Apellido, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.Apellido, "", new { @class = "text-danger small" })
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            @Html.LabelFor(m => m.Cargo)
+                            @Html.TextBoxFor(m => m.Cargo, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.Cargo, "", new { @class = "text-danger small" })
+                        </div>
+                        <div class="col-md-6 form-group">
+                            @Html.LabelFor(m => m.Salario)
+                            @Html.TextBoxFor(m => m.Salario, new { @class = "form-control", type = "number", step = "0.01" })
+                            @Html.ValidationMessageFor(m => m.Salario, "", new { @class = "text-danger small" })
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            @Html.LabelFor(m => m.FechaIngreso)
+                            @Html.TextBoxFor(m => m.FechaIngreso, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                            @Html.ValidationMessageFor(m => m.FechaIngreso, "", new { @class = "text-danger small" })
+                        </div>
+                        <div class="col-md-6 form-group">
+                            @Html.LabelFor(m => m.Telefono)
+                            @Html.TextBoxFor(m => m.Telefono, new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Email)
+                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+                        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger small" })
+                    </div>
+
+                    <div class="form-group">
+                        <div class="custom-control custom-switch">
+                            @Html.CheckBoxFor(m => m.Estado, new { @class = "custom-control-input", id = "chkEstado" })
+                            <label class="custom-control-label" for="chkEstado">Empleado Activo</label>
+                        </div>
+                    </div>
+
+                    <div class="d-flex mt-3">
+                        <button type="submit" class="btn btn-primary px-4 mr-2">
+                            <i class="fas fa-save mr-2"></i>Actualizar
+                        </button>
+                        <a href="@Url.Action("Index","Empleado")" class="btn btn-secondary px-4">
+                            <i class="fas fa-arrow-left mr-2"></i>Cancelar
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

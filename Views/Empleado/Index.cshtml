@@ -1,0 +1,82 @@
+@model IEnumerable<PRACTICA_MVC.Models.Empleado>
+    @{
+        ViewBag.Title = "Empleados";
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }
+
+    <div class="d-flex justify-content-between align-items-start mb-4">
+        <div>
+            <div class="page-title"><i class="fas fa-user-tie mr-2" style="color:#1a237e"></i>GESTION DE EMPLEADOS</div>
+            <div class="page-subtitle">Tabla: TBLEMPLEADO — Operaciones CRUD</div>
+        </div>
+        <a href="@Url.Action("Crear","Empleado")" class="btn btn-primary px-4">
+            <i class="fas fa-plus mr-2"></i>Nuevo Empleado
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="card-header-custom">
+            <h5><i class="fas fa-list mr-2"></i>Lista de Empleados</h5>
+            <span class="badge badge-light">@Model.Count() registros</span>
+        </div>
+        <div class="card-body p-0">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-custom mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre Completo</th>
+                                <th>Cargo</th>
+                                <th>Salario</th>
+                                <th>Fecha Ingreso</th>
+                                <th>Correo</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td><strong>@item.IdEmpleado</strong></td>
+                                    <td>
+                                        <div style="font-weight:600">@item.NombreCompleto</div>
+                                        <small class="text-muted">@item.Telefono</small>
+                                    </td>
+                                    <td>@item.Cargo</td>
+                                    <td><strong>$@item.Salario.ToString("N0")</strong></td>
+                                    <td>@item.FechaIngreso.ToString("dd/MM/yyyy")</td>
+                                    <td><small>@item.Email</small></td>
+                                    <td>
+                                        @if (item.Estado)
+                                        {
+                                            <span class="badge-estado-activo"><i class="fas fa-circle mr-1" style="font-size:8px"></i>Activo</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge-estado-inactivo"><i class="fas fa-circle mr-1" style="font-size:8px"></i>Inactivo</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <a href="@Url.Action("Detalle","Empleado", new { id = item.IdEmpleado })" class="btn-action btn-detail" title="Detalle"><i class="fas fa-eye"></i></a>
+                                        <a href="@Url.Action("Editar","Empleado", new { id = item.IdEmpleado })" class="btn-action btn-edit" title="Editar"><i class="fas fa-pencil-alt"></i></a>
+                                        <a href="@Url.Action("Eliminar","Empleado", new { id = item.IdEmpleado })" class="btn-action btn-delete" title="Eliminar"><i class="fas fa-trash"></i></a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5 text-muted">
+                    <i class="fas fa-user-slash fa-3x mb-3 d-block"></i>
+                    No hay empleados registrados.
+                    <a href="@Url.Action("Crear","Empleado")">Registrar el primero</a>
+                </div>
+            }
+        </div>
+    </div>

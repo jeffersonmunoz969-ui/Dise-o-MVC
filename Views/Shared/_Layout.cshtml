@@ -1,0 +1,454 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewBag.Title ?? "Sistema MVC") - Sistema MVC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #283593;
+            --accent: #e53935;
+            --accent2: #ff7043;
+            --bg: #f0f2f5;
+            --card-bg: #ffffff;
+            --text: #263238;
+            --muted: #78909c;
+            --success: #2e7d32;
+            --sidebar-w: 250px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: var(--sidebar-w);
+            background: linear-gradient(180deg, var(--primary) 0%, #0d1b6e 100%);
+            min-height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 20px rgba(0,0,0,.25);
+        }
+
+        .sidebar-brand {
+            padding: 24px 20px 20px;
+            border-bottom: 1px solid rgba(255,255,255,.12);
+            text-align: center;
+        }
+
+            .sidebar-brand .brand-icon {
+                width: 52px;
+                height: 52px;
+                background: var(--accent);
+                border-radius: 14px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 22px;
+                color: #fff;
+                margin-bottom: 10px;
+                box-shadow: 0 4px 14px rgba(229,57,53,.4);
+            }
+
+            .sidebar-brand h5 {
+                color: #fff;
+                font-weight: 700;
+                font-size: 15px;
+                letter-spacing: .4px;
+            }
+
+            .sidebar-brand small {
+                color: rgba(255,255,255,.5);
+                font-size: 11px;
+            }
+
+        .sidebar-menu {
+            padding: 16px 12px;
+            flex: 1;
+        }
+
+        .menu-label {
+            color: rgba(255,255,255,.4);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 12px 10px 6px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255,255,255,.75);
+            padding: 11px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 2px;
+            transition: all .2s;
+        }
+
+            .sidebar-menu a:hover, .sidebar-menu a.active {
+                background: rgba(255,255,255,.12);
+                color: #fff;
+                transform: translateX(3px);
+            }
+
+            .sidebar-menu a .icon {
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 14px;
+                flex-shrink: 0;
+            }
+
+        .icon-blue {
+            background: rgba(66,165,245,.25);
+            color: #90caf9;
+        }
+
+        .icon-green {
+            background: rgba(102,187,106,.25);
+            color: #a5d6a7;
+        }
+
+        .icon-orange {
+            background: rgba(255,167,38,.25);
+            color: #ffcc80;
+        }
+
+        .icon-red {
+            background: rgba(239,83,80,.25);
+            color: #ef9a9a;
+        }
+
+        .main-wrapper {
+            margin-left: var(--sidebar-w);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            background: #fff;
+            padding: 0 28px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 8px rgba(0,0,0,.08);
+            position: sticky;
+            top: 0;
+            z-index: 900;
+        }
+
+            .topbar h6 {
+                font-size: 17px;
+                font-weight: 600;
+                color: var(--text);
+            }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .badge-db {
+            background: #e8eaf6;
+            color: var(--primary);
+            border-radius: 20px;
+            padding: 5px 14px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .main-content {
+            padding: 28px;
+            flex: 1;
+        }
+
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 2px 16px rgba(0,0,0,.07);
+        }
+
+        .card-header-custom {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            border-radius: 16px 16px 0 0 !important;
+            padding: 16px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+            .card-header-custom h5 {
+                font-size: 16px;
+                font-weight: 600;
+                margin: 0;
+            }
+
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 13px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+            .btn-primary:hover {
+                background: var(--secondary);
+            }
+
+        .btn-success {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .table-custom thead th {
+            background: #e8eaf6;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 12.5px;
+            letter-spacing: .3px;
+            text-transform: uppercase;
+            border: none;
+            padding: 12px 16px;
+        }
+
+        .table-custom tbody tr {
+            transition: background .15s;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+            .table-custom tbody tr:hover {
+                background: #f5f7ff;
+            }
+
+        .table-custom tbody td {
+            padding: 12px 16px;
+            vertical-align: middle;
+            font-size: 13.5px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            border-radius: 9px;
+            border: 1.5px solid #e0e0e0;
+            font-size: 13.5px;
+            padding: 10px 14px;
+            transition: border .2s;
+        }
+
+            .form-control:focus {
+                border-color: var(--primary);
+                box-shadow: 0 0 0 3px rgba(26,35,126,.1);
+            }
+
+        .badge-estado-activo {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-estado-inactivo {
+            background: #ffebee;
+            color: #c62828;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .alert {
+            border-radius: 10px;
+            font-size: 13.5px;
+        }
+
+        .page-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .page-subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            border-radius: 16px;
+            padding: 22px 24px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .stat-card::before {
+                content: '';
+                position: absolute;
+                right: -20px;
+                top: -20px;
+                width: 100px;
+                height: 100px;
+                background: rgba(255,255,255,.12);
+                border-radius: 50%;
+            }
+
+            .stat-card .stat-icon {
+                font-size: 28px;
+                margin-bottom: 10px;
+                opacity: .9;
+            }
+
+            .stat-card .stat-num {
+                font-size: 32px;
+                font-weight: 700;
+            }
+
+            .stat-card .stat-label {
+                font-size: 13px;
+                opacity: .85;
+                margin-top: 2px;
+            }
+
+        .btn-action {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            transition: all .2s;
+        }
+
+            .btn-action:hover {
+                transform: scale(1.1);
+            }
+
+        .btn-edit {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .btn-delete {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .btn-detail {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+
+    
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon"><i class="fas fa-layer-group"></i></div>
+            <h5>Sistema MVC</h5>
+            <small>Patrón de Diseño</small>
+        </div>
+        <div class="sidebar-menu">
+            <div class="menu-label">Principal</div>
+            <a href="@Url.Action("Index","Home")" class="@(ViewContext.RouteData.Values["controller"].ToString() == "Home" ? "active" : "")">
+                <span class="icon icon-blue"><i class="fas fa-home"></i></span> Dashboard
+            </a>
+
+            <div class="menu-label" style="margin-top:8px;">Gestión</div>
+            <a href="@Url.Action("Index","Empleado")" class="@(ViewContext.RouteData.Values["controller"].ToString() == "Empleado" ? "active" : "")">
+                <span class="icon icon-blue"><i class="fas fa-user-tie"></i></span> Empleados
+            </a>
+            <a href="@Url.Action("Index","Clientes")" class="@(ViewContext.RouteData.Values["controller"].ToString() == "Clientes" ? "active" : "")">
+                <span class="icon icon-green"><i class="fas fa-users"></i></span> Clientes
+            </a>
+            <a href="@Url.Action("Index","Productos")" class="@(ViewContext.RouteData.Values["controller"].ToString() == "Productos" ? "active" : "")">
+                <span class="icon icon-orange"><i class="fas fa-box"></i></span> Productos
+            </a>
+        </div>
+    </nav>
+
+    
+    <div class="main-wrapper">
+       
+        <div class="topbar">
+            <h6>@(ViewBag.Title ?? "Sistema de Gestión")</h6>
+            <div class="topbar-right">
+                <span class="badge-db"><i class="fas fa-database mr-1"></i> DB_PRACTICA_MVC</span>
+                <span style="font-size:13px; color:var(--muted);">ASP.NET MVC</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            @{
+                var mensaje = TempData["Mensaje"] as string;
+                var tipoMensaje = TempData["TipoMensaje"] as string ?? "info";
+                var iconClass = tipoMensaje == "success" ? "fa-check-circle" : tipoMensaje == "danger" ? "fa-trash" : "fa-exclamation-circle";
+            }
+
+            @if (!string.IsNullOrEmpty(mensaje))
+            {
+                <div class="alert alert-@tipoMensaje alert-dismissible fade show" role="alert">
+                    <i class="fas @iconClass mr-2" aria-hidden="true"></i>
+                    @mensaje
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Cerrar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            }
+
+            @RenderBody()
+        </div>
+
+        <footer style="text-align:center; padding:16px; font-size:12px; color:var(--muted); border-top:1px solid #e0e0e0; background:#fff;">
+            Práctica Saber 3 &mdash; Patrón de Diseño MVC &mdash; ASP.NET Framework C#
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

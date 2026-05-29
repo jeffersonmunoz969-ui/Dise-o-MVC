@@ -1,0 +1,71 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-title">Dashboard</div>
+<div class="page-subtitle">SISTEMA DE GESTION — Patrón MVC</div>
+
+
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="stat-card" style="background: linear-gradient(135deg, #1a237e, #283593);">
+            <div class="stat-icon"><i class="fas fa-user-tie"></i></div>
+            <div class="stat-num">CRUD</div>
+            <div class="stat-label">Módulo Empleados</div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="stat-card" style="background: linear-gradient(135deg, #1b5e20, #2e7d32);">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-num">CRUD</div>
+            <div class="stat-label">Módulo Clientes</div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="stat-card" style="background: linear-gradient(135deg, #e65100, #f57c00);">
+            <div class="stat-icon"><i class="fas fa-box"></i></div>
+            <div class="stat-num">CRUD</div>
+            <div class="stat-label">Módulo Productos</div>
+        </div>
+    </div>
+</div>
+
+
+
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header-custom">
+                <h5><i class="fas fa-database me-2"></i> Módulos del Sistema</h5>
+            </div>
+            <div class="card-body p-0">
+                <table class="table mb-0 table-custom">
+                    <thead>
+                        <tr>
+                            <th>Módulo</th>
+                            <th>Tabla BD</th>
+                            <th>Operaciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="@Url.Action("Index","Empleado")"><i class="fas fa-user-tie text-primary me-2"></i>Empleados</a></td>
+                            <td><code>TBLEMPLEADO</code></td>
+                            <td>C / R / U / D</td>
+                        </tr>
+                        <tr>
+                            <td><a href="@Url.Action("Index","Clientes")"><i class="fas fa-users text-success me-2"></i>Clientes</a></td>
+                            <td><code>TBLCLIENTES</code></td>
+                            <td>C / R / U / D</td>
+                        </tr>
+                        <tr>
+                            <td><a href="@Url.Action("Index","Productos")"><i class="fas fa-box me-2" style="color:#f57c00"></i>Productos</a></td>
+                            <td><code>TBLPRODUCTOS</code></td>
+                            <td>C / R / U / D</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
